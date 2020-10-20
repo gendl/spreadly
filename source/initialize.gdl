@@ -1,0 +1,24 @@
+(in-package :spreadly)
+
+(defparameter *spreadly-home* (or (probe-file (merge-pathnames "spreadly/" (glisp:executable-homedir-pathname)))
+				  (ignore-errors (glisp:system-home :spreadly))
+				  (translate-logical-pathname (merge-pathnames "../" (glisp:source-pathname)))
+				  (translate-logical-pathname (merge-pathnames "../" *load-pathname*))))
+  
+(defun initialize ()
+
+  (let* ((directory (namestring *spreadly-home*))
+	 (static (namestring (merge-pathnames "static/" directory))))
+
+    
+    (with-all-servers (server)
+      (mapc #'(lambda(prefix file)
+		(publish-directory :prefix prefix :server server :destination file))
+	    `("/spreadly-static")
+	    `(,static))
+      
+      (publish-gwl-app "/sprdly" 'assembly)
+      (publish-gwl-app "/spreadly" 'assembly))))
+
+
+;;(initialize)

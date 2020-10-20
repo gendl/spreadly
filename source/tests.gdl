@@ -1,0 +1,8 @@
+(in-package :spreadly)
+
+(defun stress (&key (times 1000))
+  (dotimes (n times)
+    (when (zerop (mod n 10))
+      (format t "On Iteration ~a...~%" n))
+    (let ((self (make-object 'assembly)))
+      (length (the spreadsheet inner-html)))))
